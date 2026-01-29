@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Import Students from Excel";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-upload me-2"></i>Import Students from Excel
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h5><i class="bi bi-info-circle me-2"></i>Instructions:</h5>
+                        <ul class="mb-0">
+                            <li>Download the template below to ensure proper formatting</li>
+                            <li>Only .xlsx files are supported</li>
+                            <li>Required columns: Name, Email, Date of Birth, Course, Mobile Number</li>
+                            <li>Date format: YYYY-MM-DD</li>
+                            <li>Mobile numbers must be 10 digits</li>
+                        </ul>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card border-primary mb-4">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-file-earmark-excel display-4 text-primary mb-3"></i>
+                                    <h5>Download Template</h5>
+                                    <p class="text-muted">Use our pre-formatted Excel template</p>
+                                    <a href="~/templates/student-import-template.xlsx" class="btn btn-outline-primary" download>
+                                        <i class="bi bi-download me-2"></i>Download Template
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <form asp-action="Import" method="post" enctype="multipart/form-data">
+                                <div class="upload-area p-4 border rounded text-center mb-4">
+                                    <i class="bi bi-cloud-arrow-up display-4 text-muted mb-3"></i>
+                                    <h5>Upload Excel File</h5>
+                                    <p class="text-muted">Drag & drop or click to browse</p>
+                                    <input type="file" name="file" class="form-control" accept=".xlsx" required />
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-upload me-2"></i>Upload & Import
+                                    </button>
+                                    <a asp-action="Index" class="btn btn-outline-secondary">
+                                        <i class="bi bi-arrow-left me-2"></i>Back to List
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    @if (ViewBag.Errors != null && ViewBag.Errors.Count > 0)
+                    {
+                        <div class="mt-4">
+                            <div class="alert alert-warning">
+                                <h5><i class="bi bi-exclamation-triangle me-2"></i>Import Results</h5>
+                                <p>Successfully imported: @ViewBag.ValidCount students</p>
+                                <p>Errors found: @ViewBag.Errors.Count</p>
+                            </div>
+
+                            <div class="card border-warning">
+                                <div class="card-header bg-warning text-white">
+                                    <h6 class="mb-0">Import Errors</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Row</th>
+                                                    <th>Error Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var error in ViewBag.Errors)
+                                                {
+                                                    <tr>
+                                                        <td>@error.Split(':')[0]</td>
+                                                        <td>@error.Split(':')[1]</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
